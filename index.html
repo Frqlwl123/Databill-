@@ -5,406 +5,254 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0d0d0f">
-<title>DATABILL</title>
-
+<title>MTCDATA</title>
 <style>
-:root {
-  --gold:#d8b64c;
-  --gold2:#f1d77b;
-  --bg:#0d0d0f;
-  --panel:#19191d;
-  --muted:#999;
-  --white:#fff;
-}
-*{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--white);
- font-family:Arial,sans-serif;
-}
-header{
- padding:20px;background:#151518;
- border-bottom:1px solid #383020;
- display:flex;justify-content:space-between;align-items:center;
-}
-.logo{color:var(--gold);font-size:25px;font-weight:bold}
-header small{color:#aaa}
-main{padding:16px;max-width:650px;margin:auto}
-h2{color:var(--gold2)}
-.card{
- background:var(--panel);padding:17px;
- border:1px solid #373124;border-radius:13px;margin-bottom:15px;
-}
-.balance{font-size:30px;color:var(--gold);font-weight:bold}
-.grid{
- display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
-}
-.service{
- background:#222226;border:1px solid #49402a;
- border-radius:12px;padding:18px 8px;text-align:center;
- color:var(--gold2);font-weight:bold;cursor:pointer;
-}
-.service span{display:block;font-size:25px;margin-bottom:9px}
-input,select{
- width:100%;padding:14px;margin:8px 0;
- background:#101013;border:1px solid #51472f;
- color:white;border-radius:8px;font-size:15px;
-}
-button{
- background:var(--gold);color:#111;border:0;
- border-radius:8px;padding:13px;font-weight:bold;
- cursor:pointer;width:100%;margin-top:8px;
-}
-button.secondary{background:#292929;color:var(--gold2)}
-nav{
- position:sticky;bottom:0;background:#171719;
- display:flex;justify-content:space-around;
- padding:12px 2px;border-top:1px solid #554829;
-}
-nav button{
- width:auto;margin:0;background:transparent;
- color:var(--gold2);padding:8px 5px;font-size:12px;
-}
-.hidden{display:none}
-.muted{color:var(--muted);font-size:13px;line-height:1.6}
-#message{padding:12px;color:var(--gold2);line-height:1.5}
+:root{--gold:#d8b64c;--gold2:#f1d77b;--bg:#0d0d0f;--panel:#19191d;--muted:#aaa;--line:#35353b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f7f7;font-family:Arial,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:16px}.brand{text-align:center;padding:20px 8px}
+.logo{font-size:29px;font-weight:800;letter-spacing:2px;color:var(--gold)}.tag{font-size:11px;color:var(--muted);letter-spacing:2px;margin-top:7px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;margin:12px 0}
+h2,h3{color:var(--gold2);margin-top:0}p{line-height:1.5}.muted,.hint{color:var(--muted);font-size:13px;line-height:1.5}
+input,select{width:100%;padding:13px;margin:7px 0;background:#101014;color:#fff;border:1px solid #48484f;border-radius:9px;font-size:15px}
+button{background:var(--gold);color:#111;border:0;border-radius:9px;padding:12px 15px;margin:5px 3px;font-weight:700;font-size:14px;cursor:pointer}
+button.alt{background:#29292e;color:var(--gold2);border:1px solid #77652e}
+button:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.grid button{min-height:58px;margin:0}
+.nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.nav button{margin:0;padding:11px 5px}
+.hidden{display:none!important}.notice{border-left:3px solid var(--gold);padding:10px 12px;background:#24231e;border-radius:6px;color:#e5d9ad;font-size:13px;line-height:1.5}
+#message{min-height:20px;color:var(--gold2);text-align:center;overflow-wrap:anywhere}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{border:1px solid #6c5a2c;color:var(--gold2);border-radius:20px;padding:5px 10px;font-size:12px}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+footer{text-align:center;color:#777;font-size:12px;padding:22px}
+@media(max-width:420px){.wrap{padding:10px}.card{padding:14px}.logo{font-size:25px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
-
 <body>
+<div class="wrap">
+  <header class="brand">
+    <div class="logo">◆ MTCDATA</div>
+    <div class="tag">MODERN TECHNOLOGY CONNECT</div>
+    <div class="tag">DATA • AIRTIME • BILLS • WALLET</div>
+  </header>
+  <div id="message" role="status" aria-live="polite"></div>
 
-<header>
- <div>
-  <div class="logo">◆ DATABILL</div>
-  <small>DATA • AIRTIME • WALLET</small>
- </div>
- <span>🔐 Secure</span>
-</header>
+  <section id="auth" class="card">
+    <h2 id="authTitle">Welcome to MTCDATA</h2>
+    <p class="muted">Sign in or create your account.</p>
+    <div id="nameField" class="hidden"><input id="fullName" autocomplete="name" placeholder="Full name"></div>
+    <input id="email" type="email" autocomplete="email" placeholder="Email address">
+    <input id="password" type="password" autocomplete="current-password" placeholder="Password (at least 6 characters)">
+    <button id="authSubmit" onclick="submitAuth()">Login</button>
+    <button class="alt" onclick="toggleAuth()" id="authSwitch">Create account</button>
+    <p class="hint">Account access uses Firebase Authentication. Never share your password or verification codes.</p>
+  </section>
 
-<main>
+  <main id="app" class="hidden">
+    <section class="card row">
+      <div><div class="muted">SIGNED IN AS</div><strong id="welcomeName">MTCDATA user</strong></div>
+      <button class="alt" onclick="logout()">Logout</button>
+    </section>
 
-<section id="auth" class="card">
- <h2>Welcome to DATABILL</h2>
- <input id="fullname" placeholder="Full Name">
- <input id="email" type="email" placeholder="Email Address">
- <input id="password" type="password" placeholder="Password">
- <button onclick="account('register')">Create Account</button>
- <button class="secondary" onclick="account('login')">Login</button>
- <button class="secondary" onclick="fingerprint('login')">
-  🔐 Login with Fingerprint
- </button>
- <p class="muted">Fingerprint requires a configured secure backend and HTTPS.</p>
-</section>
+    <nav class="card nav" aria-label="Main navigation">
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showPage('profile')">Profile</button>
+      <button onclick="showPage('data')">Buy Data</button>
+      <button onclick="showPage('airtime')">Airtime</button>
+      <button onclick="showPage('electricity')">Electricity</button>
+      <button onclick="showPage('cable')">Cable TV</button>
+      <button onclick="showPage('wallet')">Wallet</button>
+      <button onclick="showPage('history')">History</button>
+      <button onclick="showPage('security')">Fingerprint</button>
+      <button onclick="showPage('support')">Support</button>
+    </nav>
 
-<section id="app" class="hidden">
+    <section id="home" class="page card">
+      <div class="row"><h2>Dashboard</h2><span class="pill">Account active</span></div>
+      <p>Welcome to MTCDATA. Choose a service to continue.</p>
+      <div class="notice">Prototype mode: real payments and vending are not enabled. No money will be charged and no data, airtime, or bill payment will be sent from this demo.</div>
+      <hr>
+      <div class="grid">
+        <button onclick="showPage('data')">Buy Data</button>
+        <button onclick="showPage('airtime')">Buy Airtime</button>
+        <button onclick="showPage('electricity')">Electricity</button>
+        <button onclick="showPage('cable')">Cable TV</button>
+      </div>
+    </section>
 
- <div class="card">
-  <small>MY WALLET BALANCE</small>
-  <div class="balance" id="balance">₦0.00</div>
-  <p class="muted">Your verified wallet balance</p>
- </div>
+    <section id="profile" class="page card hidden">
+      <h2>My Profile</h2>
+      <label class="muted" for="profileName">Full name</label>
+      <input id="profileName" placeholder="Your full name">
+      <label class="muted" for="profileEmail">Email address</label>
+      <input id="profileEmail" disabled>
+      <button onclick="saveProfile()">Save profile name</button>
+      <p class="hint">Email changes and phone verification can be added in a later secure account-management step.</p>
+    </section>
 
- <div class="card">
-  <h2>Our Services</h2>
-  <div class="grid">
-   <div class="service" onclick="show('data')"><span>📶</span>Buy Data</div>
-   <div class="service" onclick="show('airtime')"><span>📱</span>Buy Airtime</div>
-   <div class="service" onclick="show('swap')"><span>🔄</span>Airtime to Cash</div>
-   <div class="service" onclick="show('electricity')"><span>💡</span>Electricity</div>
-   <div class="service" onclick="show('tv')"><span>📺</span>TV Subscription</div>
-   <div class="service" onclick="show('wallet')"><span>💳</span>Wallet</div>
-   <div class="service" onclick="show('history')"><span>📜</span>History</div>
-   <div class="service" onclick="show('security')"><span>🔐</span>Security</div>
-  </div>
- </div>
+    <section id="data" class="page card hidden">
+      <h2>Buy Data</h2>
+      <label class="muted" for="dataNetwork">Network</label>
+      <select id="dataNetwork"><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option></select>
+      <label class="muted" for="dataPlan">Data plan</label>
+      <select id="dataPlan"><option>Choose a plan</option><option>500MB</option><option>1GB</option><option>2GB</option><option>3GB</option></select>
+      <input id="dataPhone" inputmode="tel" placeholder="Recipient phone number">
+      <button onclick="requestService('Data purchase')">Continue to secure confirmation</button>
+      <p class="hint">The final flow is designed to require fingerprint/passkey confirmation before a real purchase. Provider connection is not installed yet.</p>
+    </section>
 
- <section id="data" class="card hidden">
-  <h2>Buy Data</h2>
-  <select id="dataNetwork">
-   <option value="">Select Network</option>
-   <option>MTN</option><option>Airtel</option>
-   <option>Glo</option><option>9mobile</option>
-  </select>
-  <input id="dataPhone" placeholder="Phone Number">
-  <select id="dataPlan">
-   <option value="">Select Data Plan</option>
-   <option value="500MB">500MB</option>
-   <option value="1GB">1GB</option>
-   <option value="2GB">2GB</option>
-   <option value="3GB">3GB</option>
-  </select>
-  <button onclick="purchase('data')">Continue Securely</button>
- </section>
+    <section id="airtime" class="page card hidden">
+      <h2>Buy Airtime</h2>
+      <select id="airNetwork"><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option></select>
+      <input id="airPhone" inputmode="tel" placeholder="Recipient phone number">
+      <input id="airAmount" type="number" min="1" placeholder="Amount in Naira">
+      <button onclick="requestService('Airtime purchase')">Continue to secure confirmation</button>
+    </section>
 
- <section id="airtime" class="card hidden">
-  <h2>Buy Airtime</h2>
-  <select id="airNetwork">
-   <option value="">Select Network</option>
-   <option>MTN</option><option>Airtel</option>
-   <option>Glo</option><option>9mobile</option>
-  </select>
-  <input id="airPhone" placeholder="Phone Number">
-  <input id="airAmount" type="number" placeholder="Amount (₦)">
-  <button onclick="purchase('airtime')">Continue Securely</button>
- </section>
+    <section id="electricity" class="page card hidden">
+      <h2>Electricity Bills</h2>
+      <select id="disco"><option>Select distribution company</option><option>AEDC</option><option>IKEDC</option><option>EKEDC</option><option>IBEDC</option><option>JED</option><option>KAEDCO</option><option>KEDCO</option><option>BEDC</option><option>PHED</option><option>EEDC</option></select>
+      <select id="meterType"><option>Prepaid</option><option>Postpaid</option></select>
+      <input id="meterNumber" placeholder="Meter / account number">
+      <input id="electricAmount" type="number" min="1" placeholder="Amount in Naira">
+      <button onclick="requestService('Electricity bill')">Continue to secure confirmation</button>
+    </section>
 
- <section id="swap" class="card hidden">
-  <h2>Airtime to Cash</h2>
-  <select id="swapNetwork">
-   <option value="">Select Network</option>
-   <option>MTN</option><option>Airtel</option>
-   <option>Glo</option><option>9mobile</option>
-  </select>
-  <input id="swapPhone" placeholder="Phone Number">
-  <input id="swapAmount" type="number" placeholder="Airtime Amount">
-  <input id="swapAccount" placeholder="Bank Account Number">
-  <button onclick="purchase('swap')">Submit Swap Request</button>
-  <p class="muted">Cash will only be credited after airtime receipt and verification.</p>
- </section>
+    <section id="cable" class="page card hidden">
+      <h2>Cable TV</h2>
+      <select id="cableProvider"><option>DStv</option><option>GOtv</option><option>StarTimes</option></select>
+      <input id="smartcard" placeholder="Smartcard / IUC number">
+      <select id="cablePlan"><option>Choose a package</option></select>
+      <button onclick="requestService('Cable TV subscription')">Continue to secure confirmation</button>
+    </section>
 
- <section id="electricity" class="card hidden">
-  <h2>Electricity Bill</h2>
-  <select id="disco">
-   <option value="">Select Electricity Provider</option>
-   <option>IKEDC</option><option>EKEDC</option>
-   <option>KEDCO</option><option>JED</option>
-   <option>IBEDC</option><option>BEDC</option>
-   <option>PHED</option><option>KAEDCO</option>
-  </select>
-  <select id="meterType">
-   <option>Prepaid</option><option>Postpaid</option>
-  </select>
-  <input id="meterNumber" placeholder="Meter Number">
-  <input id="electricAmount" type="number" placeholder="Amount (₦)">
-  <button onclick="purchase('electricity')">Continue Securely</button>
- </section>
+    <section id="wallet" class="page card hidden">
+      <h2>My Wallet</h2>
+      <div class="notice">Wallet is not connected to a payment provider. No real balance, deposit, or withdrawal is available in this prototype.</div>
+    </section>
 
- <section id="tv" class="card hidden">
-  <h2>TV Subscription</h2>
-  <select id="tvProvider">
-   <option value="">Select Provider</option>
-   <option>DStv</option><option>GOtv</option>
-   <option>StarTimes</option>
-  </select>
-  <input id="tvNumber" placeholder="Smartcard / IUC Number">
-  <input id="tvPackage" placeholder="Subscription Package">
-  <button onclick="purchase('tv')">Continue Securely</button>
- </section>
+    <section id="history" class="page card hidden">
+      <h2>Transaction History</h2>
+      <p class="muted">No live transaction history is connected yet. This page will show verified provider transactions after the secure backend is added.</p>
+    </section>
 
- <section id="wallet" class="card hidden">
-  <h2>My Wallet</h2>
-  <p>Wallet deposits and withdrawals will use verified payment-provider transactions.</p>
-  <input id="depositAmount" type="number" placeholder="Deposit Amount (₦)">
-  <button onclick="purchase('deposit')">Request Deposit</button>
-  <p class="muted">No demo money or unverified balance will be presented as real money.</p>
- </section>
+    <section id="security" class="page card hidden">
+      <h2>Fingerprint & Passkey Security</h2>
+      <p>Your phone may support fingerprint or another screen-lock method through passkeys.</p>
+      <div class="notice">Fingerprint is not activated yet. It requires a secure WebAuthn server to register your passkey and verify a fresh challenge. This must be completed before claiming fingerprint login or purchase approval works.</div>
+      <button class="alt" disabled>Set up fingerprint — backend required</button>
+      <p class="hint">When implemented, passkey confirmation can protect login, data, airtime, electricity, cable TV, and sensitive wallet actions. Your fingerprint template stays with your device; the website receives a cryptographic confirmation, not your fingerprint image.</p>
+    </section>
 
- <section id="history" class="card hidden">
-  <h2>Transaction History</h2>
-  <div id="transactions">Loading verified transactions...</div>
-  <button class="secondary" onclick="loadHistory()">Refresh History</button>
- </section>
+    <section id="support" class="page card hidden">
+      <h2>Support</h2>
+      <p class="muted">MTCDATA support section. Add an official support email or contact channel before publishing this service.</p>
+    </section>
+  </main>
+  <footer>MTCDATA © 2026 · Modern Technology Connect</footer>
+</div>
 
- <section id="security" class="card hidden">
-  <h2>Security Settings</h2>
-  <p>Enable biometric login on supported devices.</p>
-  <button onclick="fingerprint('register')">Register Fingerprint</button>
-  <p class="muted">
-   Your fingerprint stays protected by your device.
-   DATABILL will not store fingerprint images.
-  </p>
- </section>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
- <div class="card">
-  <button class="secondary" onclick="account('logout')">Logout</button>
- </div>
+const firebaseConfig = {
+  apiKey: "AIzaSyDBs42gAE9X9_gSbmp8_vhV-9WZgtvimq0",
+  authDomain: "databill-c7a9f.firebaseapp.com",
+  projectId: "databill-c7a9f",
+  storageBucket: "databill-c7a9f.firebasestorage.app",
+  messagingSenderId: "271160588262",
+  appId: "1:271160588262:web:c88ebb9e17e2aa59624827",
+  measurementId: "G-3XML98XRYK"
+};
 
-</section>
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+let registering = false;
+const $ = id => document.getElementById(id);
+const say = text => { $("message").textContent = text; };
 
-<div id="message"></div>
-</main>
+window.toggleAuth = () => {
+  registering = !registering;
+  $("nameField").classList.toggle("hidden", !registering);
+  $("authTitle").textContent = registering ? "Create your MTCDATA account" : "Welcome to MTCDATA";
+  $("authSubmit").textContent = registering ? "Create account" : "Login";
+  $("authSwitch").textContent = registering ? "Back to login" : "Create account";
+  $("password").value = "";
+  say("");
+};
 
-<nav>
- <button onclick="home()">Home</button>
- <button onclick="show('data')">Data</button>
- <button onclick="show('airtime')">Airtime</button>
- <button onclick="show('wallet')">Wallet</button>
- <button onclick="show('history')">History</button>
-</nav>
-
-<script>
-const API_BASE = "/api";
-
-function message(text){
- document.getElementById("message").textContent=text;
-}
-
-function show(id){
- document.querySelectorAll("#app > section").forEach(
-  el=>el.classList.add("hidden")
- );
- const section=document.getElementById(id);
- if(section) section.classList.remove("hidden");
-}
-
-function home(){
- show("data");
-}
-
-async function api(path,data={}){
- const response=await fetch(API_BASE+path,{
-  method:"POST",
-  headers:{"Content-Type":"application/json"},
-  credentials:"include",
-  body:JSON.stringify(data)
- });
- const result=await response.json();
- if(!response.ok) throw new Error(result.message||"Request failed");
- return result;
-}
-
-async function account(action){
- try{
-  if(action==="logout"){
-   await api("/auth/logout");
-   document.getElementById("app").classList.add("hidden");
-   document.getElementById("auth").classList.remove("hidden");
-   message("You have logged out.");
-   return;
+window.submitAuth = async () => {
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  const fullName = $("fullName").value.trim();
+  if (!email || !password) return say("Enter your email and password.");
+  if (registering && !fullName) return say("Enter your full name.");
+  if (registering && password.length < 6) return say("Password must be at least 6 characters.");
+  try {
+    if (registering) {
+      const result = await createUserWithEmailAndPassword(auth, email, password);
+      await updateProfile(result.user, { displayName: fullName });
+      say("Account created.");
+    } else {
+      await signInWithEmailAndPassword(auth, email, password);
+      say("Login successful.");
+    }
+  } catch (e) {
+    const messages = {
+      "auth/email-already-in-use":"This email already has an account. Please login.",
+      "auth/invalid-email":"Enter a valid email address.",
+      "auth/invalid-credential":"Email or password is incorrect.",
+      "auth/weak-password":"Password must be at least 6 characters.",
+      "auth/network-request-failed":"Check your internet connection and try again.",
+      "auth/too-many-requests":"Too many attempts. Try again later.",
+      "auth/operation-not-allowed":"Enable Email/Password sign-in in Firebase Authentication."
+    };
+    say(messages[e.code] || "Could not sign in: " + e.code);
   }
-  const result=await api("/auth/"+action,{
-   name:document.getElementById("fullname").value,
-   email:document.getElementById("email").value,
-   password:document.getElementById("password").value
-  });
-  if(result.authenticated){
-   document.getElementById("auth").classList.add("hidden");
-   document.getElementById("app").classList.remove("hidden");
-   await loadWallet();
-   message("Account verified.");
+};
+
+window.logout = async () => {
+  try { await signOut(auth); say("You have logged out."); }
+  catch (e) { say("Logout failed. Please try again."); }
+};
+
+window.showPage = id => {
+  document.querySelectorAll(".page").forEach(p => p.classList.add("hidden"));
+  const page = $(id);
+  if (page) page.classList.remove("hidden");
+  say("");
+};
+
+window.saveProfile = async () => {
+  const name = $("profileName").value.trim();
+  if (!name) return say("Enter your full name.");
+  try {
+    await updateProfile(auth.currentUser, { displayName: name });
+    $("welcomeName").textContent = name;
+    say("Profile name updated.");
+  } catch (e) { say("Could not update profile: " + e.code); }
+};
+
+window.requestService = name => {
+  say(name + " is not connected yet. No payment was made and no service was delivered.");
+};
+
+onAuthStateChanged(auth, user => {
+  if (user) {
+    $("auth").classList.add("hidden");
+    $("app").classList.remove("hidden");
+    $("welcomeName").textContent = user.displayName || user.email || "MTCDATA user";
+    $("profileName").value = user.displayName || "";
+    $("profileEmail").value = user.email || "";
+    showPage("home");
+  } else {
+    $("app").classList.add("hidden");
+    $("auth").classList.remove("hidden");
   }
- }catch(e){message(e.message);}
-}
-
-async function fingerprint(action){
- try{
-  if(!window.PublicKeyCredential){
-   throw new Error("This browser does not support WebAuthn.");
-  }
-  const options=await api("/webauthn/"+action+"/options");
-  const publicKey=options.publicKey;
-
-  if(action==="register"){
-   publicKey.challenge=decode(publicKey.challenge);
-   publicKey.user.id=decode(publicKey.user.id);
-   if(publicKey.excludeCredentials){
-    publicKey.excludeCredentials=publicKey.excludeCredentials.map(
-     c=>({...c,id:decode(c.id)})
-    );
-   }
-   const credential=await navigator.credentials.create({publicKey});
-   await api("/webauthn/register/verify",{
-    credential:encode(credential)
-   });
-  }else{
-   publicKey.challenge=decode(publicKey.challenge);
-   if(publicKey.allowCredentials){
-    publicKey.allowCredentials=publicKey.allowCredentials.map(
-     c=>({...c,id:decode(c.id)})
-    );
-   }
-   const credential=await navigator.credentials.get({publicKey});
-   await api("/webauthn/login/verify",{
-    credential:encode(credential)
-   });
-  }
-  message("Fingerprint verification completed.");
- }catch(e){message(e.message);}
-}
-
-function decode(value){
- const binary=atob(value.replace(/-/g,"+").replace(/_/g,"/"));
- return Uint8Array.from(binary,c=>c.charCodeAt(0));
-}
-
-function encode(credential){
- const buffer=b=>btoa(String.fromCharCode(...new Uint8Array(b)))
-  .replace(/\+/g,"-").replace(/\//g,"_").replace(/=/g,"");
- return {
-  id:credential.id,
-  type:credential.type,
-  rawId:buffer(credential.rawId),
-  response:{
-   clientDataJSON:buffer(credential.response.clientDataJSON),
-   attestationObject:credential.response.attestationObject?
-    buffer(credential.response.attestationObject):undefined,
-   authenticatorData:credential.response.authenticatorData?
-    buffer(credential.response.authenticatorData):undefined,
-   signature:credential.response.signature?
-    buffer(credential.response.signature):undefined,
-   userHandle:credential.response.userHandle?
-    buffer(credential.response.userHandle):null
-  }
- };
-}
-
-async function purchase(type){
- try{
-  const verified=await api("/webauthn/transaction/options");
-  const publicKey=verified.publicKey;
-  publicKey.challenge=decode(publicKey.challenge);
-  if(publicKey.allowCredentials){
-   publicKey.allowCredentials=publicKey.allowCredentials.map(
-    c=>({...c,id:decode(c.id)})
-   );
-  }
-  const credential=await navigator.credentials.get({publicKey});
-
-  const fields={
-   data:{
-    network:dataNetwork.value,phone:dataPhone.value,plan:dataPlan.value
-   },
-   airtime:{
-    network:airNetwork.value,phone:airPhone.value,amount:airAmount.value
-   },
-   swap:{
-    network:swapNetwork.value,phone:swapPhone.value,
-    amount:swapAmount.value,account:swapAccount.value
-   },
-   electricity:{
-    provider:disco.value,meterType:meterType.value,
-    meterNumber:meterNumber.value,amount:electricAmount.value
-   },
-   tv:{
-    provider:tvProvider.value,smartcard:tvNumber.value,
-    package:tvPackage.value
-   },
-   deposit:{amount:depositAmount.value}
-  };
-
-  const result=await api("/transactions/"+type,{
-   details:fields[type],
-   credential:encode(credential)
-  });
-  message(result.message||"Request submitted for verification.");
-  await loadHistory();
- }catch(e){message(e.message);}
-}
-
-async function loadWallet(){
- try{
-  const result=await api("/wallet/balance");
-  document.getElementById("balance").textContent=
-   "₦"+Number(result.balance).toLocaleString("en-NG",{minimumFractionDigits:2});
- }catch(e){message(e.message);}
-}
-
-async function loadHistory(){
- try{
-  const result=await api("/transactions/history");
-  document.getElementById("transactions").textContent=
-   JSON.stringify(result.transactions||[]);
- }catch(e){message(e.message);}
-}
+});
 </script>
 </body>
 </html>
