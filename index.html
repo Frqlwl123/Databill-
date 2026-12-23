@@ -31,6 +31,9 @@ footer{text-align:center;color:#777;font-size:12px;padding:22px}
 .wallet-preview{background:linear-gradient(135deg,#24231e,#17171b);border:1px solid #6c5a2c;border-radius:16px;padding:18px;margin:14px 0}.wallet-value{font-size:32px;font-weight:800;color:var(--gold2);margin:9px 0}.section-title{margin:20px 0 10px}.home-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.home-heading h2{margin:5px 0 0}.home-greeting{font-size:12px;color:#aaa;letter-spacing:1px}.home-wallet-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.home-wallet-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.home-wallet-actions button{margin:0;min-height:43px}.home-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}.home-shortcut{margin:0;min-height:76px;background:#202025;color:#f7f7f7;border:1px solid #393940;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:11px}.home-shortcut span{font-size:21px;color:var(--gold2)}.home-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.home-section-head h3{margin:20px 0 10px}.home-more{margin:15px 0 0;background:#24231e;color:var(--gold2);border:1px solid #6c5a2c}.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.service-tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;min-height:100px;padding:14px;background:#202025;color:#f7f7f7;border:1px solid #393940;text-align:left}.service-tile span{font-size:23px;color:var(--gold2)}.service-tile small{font-size:11px;color:var(--muted);font-weight:400}.save-beneficiary{display:flex;align-items:center;gap:8px;color:#ddd;font-size:13px;margin:12px 0}
 .profile-photo-wrap{display:flex;align-items:center;gap:15px;margin:12px 0 18px}.profile-avatar{width:88px;height:88px;border-radius:50%;border:2px solid var(--gold);background:#24231e;object-fit:cover;display:grid;place-items:center;color:var(--gold2);font-size:30px;flex:0 0 88px}.profile-photo-actions{flex:1;min-width:0}.profile-photo-actions button{margin:4px 3px 4px 0}.profile-photo-actions .hint{margin:5px 0}
 .wallet-page-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.wallet-page-head h2{margin:5px 0}.wallet-page-balance{padding:20px;background:linear-gradient(135deg,#292619,#17171b);border:1px solid #75622e;border-radius:15px}.wallet-lock{font-size:11px;color:var(--gold2);border:1px solid #6c5a2c;border-radius:20px;padding:5px 8px}.wallet-page-value{font-size:36px;font-weight:800;color:var(--gold2);margin:14px 0 6px}.wallet-page-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}.wallet-page-actions button{margin:0;min-height:48px}.wallet-page-actions button span{font-size:17px;margin-right:5px}.wallet-notice{margin:14px 0}.wallet-activity-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:23px}.wallet-activity-head h3{margin:0}.wallet-empty{margin-top:12px;padding:24px 16px;text-align:center;background:#202025;border:1px dashed #48434a;border-radius:13px}.wallet-empty-icon{font-size:27px;color:var(--gold2);margin-bottom:8px}.wallet-empty strong{display:block;color:#eee}.wallet-empty p{margin:8px 0 0}.wallet-footnote{margin-top:16px}@media(max-width:420px){.wallet-page-value{font-size:32px}.wallet-page-balance{padding:16px}}.save-beneficiary input{width:auto;margin:0;accent-color:var(--gold)}
+.beneficiary-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#202126;border:1px solid #383840;border-radius:10px;padding:11px;margin:9px 0}
+.beneficiary-item strong{display:block;color:#fff;font-size:14px}.beneficiary-item small{display:block;color:#aaa;font-size:11px;margin-top:4px}
+.beneficiary-actions{display:flex;gap:4px;flex-wrap:wrap}.beneficiary-actions button{padding:8px 10px;font-size:11px;margin:2px 0}
 /* Buy Data layout inspired by the user's reference video */
 .data-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .data-topbar h2{margin:0;font-size:20px;color:#f7f7f7}
@@ -135,8 +138,19 @@ footer{text-align:center;color:#777;font-size:12px;padding:22px}
       <p class="muted">Verified transactions will appear here after secure payment and vending services are connected.</p>
     </section>
     <section id="favorites" class="page card hidden">
-      <h2>My Favorites</h2>
-      <p class="muted">Saved beneficiaries and favorite services will appear here after secure beneficiary storage is added.</p>
+      <div class="row"><h2>Favorites & Beneficiaries</h2><span class="pill">This device</span></div>
+      <p class="muted">Save frequently used phone numbers on this device, then select one when buying data. Your list is kept in this browser and is not synced to other devices.</p>
+      <label class="muted" for="beneficiaryName">Beneficiary name</label>
+      <input id="beneficiaryName" autocomplete="off" maxlength="40" placeholder="e.g. Mum">
+      <label class="muted" for="beneficiaryPhone">Phone number</label>
+      <input id="beneficiaryPhone" inputmode="tel" autocomplete="tel" placeholder="0801 234 5678">
+      <label class="muted" for="beneficiaryNetwork">Network</label>
+      <select id="beneficiaryNetwork"><option>MTN</option><option>Airtel</option><option>Glo</option><option>T2</option><option>Vitel</option></select>
+      <button type="button" onclick="saveBeneficiary()">＋ Save Beneficiary</button>
+      <hr>
+      <h3>Saved Numbers</h3>
+      <div id="beneficiaryList" aria-live="polite"><p class="muted">No saved beneficiaries yet.</p></div>
+      <p class="hint">Only save numbers you have permission to use. Avoid saving someone else's number without their agreement.</p>
     </section>
 
     <section id="profile" class="page card hidden">
@@ -171,7 +185,7 @@ footer{text-align:center;color:#777;font-size:12px;padding:22px}
       </div>
       <div class="data-phone-head">
         <label for="dataPhone">Phone Number</label>
-        <button class="beneficiary-link" onclick="sayDataBeneficiary()">Beneficiaries ›</button>
+        <button class="beneficiary-link" onclick="showPage('favorites')">Beneficiaries ›</button>
       </div>
       <div class="data-phone-wrap">
         <input id="dataPhone" inputmode="tel" autocomplete="tel" placeholder="0801 234 5678" aria-label="Recipient phone number" oninput="detectDataNetwork()">
@@ -197,10 +211,10 @@ footer{text-align:center;color:#777;font-size:12px;padding:22px}
         </div>
         <input id="dataPlan" type="hidden" value="">
       </div>
-      <label class="save-row"><input id="saveBeneficiary" type="checkbox" disabled><span>▣ &nbsp;Save as Beneficiary <small style="color:#999"> (coming soon)</small></span></label>
+      <button type="button" class="alt" onclick="openSaveCurrentNumber()">＋ Save this number as Beneficiary</button>
       <button class="ussd-row" onclick="requestService('USSD enquiry')"><span class="ussd-icon">⌗</span><span>USSD Enquiry<small>Check data balance and more</small></span><span style="margin-left:auto;color:#aaa">›</span></button>
       <button style="width:100%;margin:8px 0" onclick="requestService('Data purchase')">Continue</button>
-      <p class="hint">Provider vending and beneficiary saving are not connected yet. This demo will not charge you or send data.</p>
+      <p class="hint">Provider vending is not connected yet. This demo will not charge you or send data. Saved beneficiaries stay in this browser on this device.</p>
     </section>
 
     <section id="airtime" class="page card hidden">
@@ -458,8 +472,95 @@ window.detectDataNetwork = () => {
     $("networkStatus").textContent = "This prefix is not in the local lookup list. Please confirm the network before continuing.";
   }
 };
-window.sayDataBeneficiary = () => {
-  say("Beneficiary saving is not connected yet. You can enter the recipient number manually.");
+function beneficiaryStorageKey() {
+  return auth.currentUser ? "mtcdata_beneficiaries_" + auth.currentUser.uid : "";
+}
+function getBeneficiaries() {
+  try {
+    const key = beneficiaryStorageKey();
+    return key ? JSON.parse(localStorage.getItem(key) || "[]") : [];
+  } catch (e) { return []; }
+}
+function renderBeneficiaries() {
+  const host = $("beneficiaryList");
+  if (!host) return;
+  const items = getBeneficiaries();
+  if (!items.length) {
+    host.innerHTML = '<p class="muted">No saved beneficiaries yet. Add one above.</p>';
+    return;
+  }
+  host.replaceChildren();
+  items.forEach((item, index) => {
+    const row = document.createElement("div");
+    row.className = "beneficiary-item";
+    const info = document.createElement("div");
+    const name = document.createElement("strong");
+    name.textContent = item.name;
+    const detail = document.createElement("small");
+    detail.textContent = item.phone + " · " + item.network;
+    info.append(name, detail);
+    const actions = document.createElement("div");
+    actions.className = "beneficiary-actions";
+    const use = document.createElement("button");
+    use.type = "button";
+    use.textContent = "Use";
+    use.onclick = () => {
+      $("dataPhone").value = item.phone;
+      window.selectDataNetwork(item.network);
+      window.detectDataNetwork();
+      showPage("data");
+      say("Beneficiary number added. Please confirm the network before continuing.");
+    };
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "alt";
+    remove.textContent = "Delete";
+    remove.onclick = () => {
+      const latest = getBeneficiaries();
+      latest.splice(index, 1);
+      localStorage.setItem(beneficiaryStorageKey(), JSON.stringify(latest));
+      renderBeneficiaries();
+      say("Beneficiary deleted from this device.");
+    };
+    actions.append(use, remove);
+    row.append(info, actions);
+    host.append(row);
+  });
+}
+window.saveBeneficiary = () => {
+  if (!auth.currentUser) return say("Please login before saving a beneficiary.");
+  const name = $("beneficiaryName").value.trim();
+  const rawPhone = $("beneficiaryPhone").value.trim();
+  const phone = rawPhone.replace(/[\\s()-]/g, "");
+  const network = $("beneficiaryNetwork").value;
+  const digits = phone.replace(/\\D/g, "");
+  if (!name) return say("Enter a name for this beneficiary.");
+  if (!(digits.length === 11 && digits.startsWith("0")) && !(digits.length === 13 && digits.startsWith("234"))) {
+    return say("Enter a valid Nigerian phone number, such as 08012345678.");
+  }
+  const normalizedPhone = digits.startsWith("234") ? "0" + digits.slice(3) : digits;
+  const items = getBeneficiaries();
+  if (items.some(item => item.phone === normalizedPhone)) return say("This phone number is already saved.");
+  items.push({name, phone: normalizedPhone, network});
+  try {
+    localStorage.setItem(beneficiaryStorageKey(), JSON.stringify(items));
+    $("beneficiaryName").value = "";
+    $("beneficiaryPhone").value = "";
+    renderBeneficiaries();
+    say("Beneficiary saved on this device.");
+  } catch (e) { say("Could not save. Check available browser storage."); }
+};
+window.openSaveCurrentNumber = () => {
+  const phone = $("dataPhone").value.trim();
+  if (!phone) {
+    showPage("favorites");
+    say("Enter the beneficiary name and phone number to save it.");
+    return;
+  }
+  $("beneficiaryPhone").value = phone;
+  $("beneficiaryNetwork").value = $("dataNetwork").value || "MTN";
+  showPage("favorites");
+  say("Add a name, confirm the network, then save this number.");
 };
 window.requestService = name => {
   say(name + " is not connected yet. No payment was made and no service was delivered.");
@@ -476,6 +577,7 @@ onAuthStateChanged(auth, user => {
     $("profileName").value = user.displayName || "";
     $("profileEmail").value = user.email || "";
     showProfilePhoto(user.photoURL || "");
+    renderBeneficiaries();
     showPage("home");
   } else {
     $("app").classList.add("hidden");
