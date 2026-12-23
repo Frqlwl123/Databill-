@@ -28,7 +28,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 footer{text-align:center;color:#777;font-size:12px;padding:22px}
 @media(max-width:420px){.wrap{padding:10px}.card{padding:14px}.logo{font-size:25px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.wallet-preview{background:linear-gradient(135deg,#24231e,#17171b);border:1px solid #6c5a2c;border-radius:13px;padding:17px;margin:14px 0}.wallet-value{font-size:30px;font-weight:800;color:var(--gold2);margin:7px 0}.section-title{margin:20px 0 10px}.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.service-tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;min-height:100px;padding:14px;background:#202025;color:#f7f7f7;border:1px solid #393940;text-align:left}.service-tile span{font-size:23px;color:var(--gold2)}.service-tile small{font-size:11px;color:var(--muted);font-weight:400}.save-beneficiary{display:flex;align-items:center;gap:8px;color:#ddd;font-size:13px;margin:12px 0}.save-beneficiary input{width:auto;margin:0;accent-color:var(--gold)}
+.wallet-preview{background:linear-gradient(135deg,#24231e,#17171b);border:1px solid #6c5a2c;border-radius:16px;padding:18px;margin:14px 0}.wallet-value{font-size:32px;font-weight:800;color:var(--gold2);margin:9px 0}.section-title{margin:20px 0 10px}.home-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.home-heading h2{margin:5px 0 0}.home-greeting{font-size:12px;color:#aaa;letter-spacing:1px}.home-wallet-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.home-wallet-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.home-wallet-actions button{margin:0;min-height:43px}.home-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}.home-shortcut{margin:0;min-height:76px;background:#202025;color:#f7f7f7;border:1px solid #393940;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:11px}.home-shortcut span{font-size:21px;color:var(--gold2)}.home-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.home-section-head h3{margin:20px 0 10px}.home-more{margin:15px 0 0;background:#24231e;color:var(--gold2);border:1px solid #6c5a2c}.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.service-tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;min-height:100px;padding:14px;background:#202025;color:#f7f7f7;border:1px solid #393940;text-align:left}.service-tile span{font-size:23px;color:var(--gold2)}.service-tile small{font-size:11px;color:var(--muted);font-weight:400}.save-beneficiary{display:flex;align-items:center;gap:8px;color:#ddd;font-size:13px;margin:12px 0}.save-beneficiary input{width:auto;margin:0;accent-color:var(--gold)}
 /* Buy Data layout inspired by the user's reference video */
 .data-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .data-topbar h2{margin:0;font-size:20px;color:#f7f7f7}
@@ -101,15 +101,26 @@ footer{text-align:center;color:#777;font-size:12px;padding:22px}
     </nav>
 
     <section id="home" class="page card">
-      <div class="row"><div><div class="muted">WELCOME BACK</div><h2>MTCDATA Dashboard</h2></div><span class="pill">Demo mode</span></div>
-      <div class="wallet-preview">
-        <div class="muted">WALLET BALANCE</div>
-        <div class="wallet-value">₦0.00</div>
-        <p class="hint">Wallet is not connected to a payment provider.</p>
-        <button class="alt" onclick="showPage('wallet')">Wallet details</button>
+      <div class="home-heading">
+        <div><div class="home-greeting">WELCOME TO MTCDATA</div><h2>Dashboard</h2></div>
+        <span class="pill">Demo mode</span>
       </div>
-      <div class="notice">Prototype mode: real payments and vending are not enabled. No money will be charged and no data, airtime, or bill payment will be sent from this demo.</div>
-      <h3 class="section-title">Services</h3>
+      <div class="wallet-preview">
+        <div class="home-wallet-top"><div class="muted">WALLET BALANCE</div><span class="pill">MTCDATA Wallet</span></div>
+        <div class="wallet-value">₦0.00</div>
+        <p class="hint">Your wallet balance will appear here when a secure payment provider is connected.</p>
+        <div class="home-wallet-actions">
+          <button onclick="showPage('wallet')">＋ Fund Wallet</button>
+          <button class="alt" onclick="showPage('wallet')">Wallet Details</button>
+        </div>
+      </div>
+      <div class="notice">Demo preview: real payments and vending are not enabled. No money will be charged and no data, airtime, or bill payment will be sent from this demo.</div>
+      <div class="home-shortcuts" aria-label="Quick actions">
+        <button class="home-shortcut" onclick="showPage('data')"><span>▤</span>Buy Data</button>
+        <button class="home-shortcut" onclick="showPage('airtime')"><span>◉</span>Buy Airtime</button>
+        <button class="home-shortcut" onclick="showPage('history')"><span>◷</span>History</button>
+      </div>
+      <div class="home-section-head"><h3 class="section-title" id="homeServices">More Services</h3><button class="home-more" onclick="showPage('support')">More Options ›</button></div>
       <div class="service-grid">
         <button class="service-tile" onclick="showPage('data')"><span>▤</span><strong>Buy Data</strong></button>
         <button class="service-tile" onclick="showPage('airtime')"><span>◉</span><strong>Buy Airtime</strong></button>
@@ -118,8 +129,8 @@ footer{text-align:center;color:#777;font-size:12px;padding:22px}
         <button class="service-tile" onclick="showPage('cable')"><span>▣</span><strong>Cable TV</strong></button>
         <button class="service-tile" onclick="showPage('support')"><span>⌕</span><strong>USSD Enquiry</strong><small>Coming soon</small></button>
       </div>
-      <h3 class="section-title">Recent activity</h3>
-      <p class="muted">Your verified transactions will appear here when secure payment and vending services are connected.</p>
+      <h3 class="section-title">Recent Activity</h3>
+      <p class="muted">Verified transactions will appear here after secure payment and vending services are connected.</p>
     </section>
     <section id="favorites" class="page card hidden">
       <h2>My Favorites</h2>
