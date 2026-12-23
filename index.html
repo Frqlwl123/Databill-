@@ -49,6 +49,14 @@ footer{text-align:center;color:#777;font-size:12px;padding:22px}
 .network-choice[aria-pressed="true"]{border:1px solid var(--gold);box-shadow:0 0 0 1px #8d762f;background:#29271f}
 .network-choice[aria-pressed="true"] .network-mark{background:var(--gold);color:#17130a}
 .data-plan-wrap{margin:12px 0}
+.data-plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:8px}
+.data-plan-choice{margin:0;min-height:67px;padding:11px;background:#202126;color:#eee;border:1px solid #383840;border-radius:11px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px}
+.data-plan-choice strong{font-size:15px;color:#fff}
+.data-plan-choice small{font-size:10px;color:#aaa;font-weight:400}
+.data-plan-choice[aria-pressed="true"]{border:1px solid var(--gold);background:#302b1d;box-shadow:0 0 0 1px #8d762f}
+.data-plan-choice[aria-pressed="true"] strong{color:var(--gold2)}
+.network-status{font-size:10px;color:var(--gold2);margin:-5px 0 10px}
+@media(max-width:420px){.data-plan-grid{gap:7px}.data-plan-choice{min-height:62px;padding:9px}}
 .data-plan-wrap select{margin-top:7px}
 .save-row{display:flex;align-items:center;gap:9px;background:#202126;border:1px solid #30343a;border-radius:10px;padding:10px 12px;margin:13px 0}
 .save-row input{width:17px;height:17px;margin:0;accent-color:var(--gold)}
@@ -142,24 +150,28 @@ footer{text-align:center;color:#777;font-size:12px;padding:22px}
         <button class="beneficiary-link" onclick="sayDataBeneficiary()">Beneficiaries ›</button>
       </div>
       <div class="data-phone-wrap">
-        <input id="dataPhone" inputmode="tel" autocomplete="tel" placeholder="0801 234 5678" aria-label="Recipient phone number">
+        <input id="dataPhone" inputmode="tel" autocomplete="tel" placeholder="0801 234 5678" aria-label="Recipient phone number" oninput="detectDataNetwork()">
         <span class="phone-contact" aria-hidden="true">▣</span>
       </div>
-      <div class="data-label">SELECT NETWORK</div>
-      <div class="network-grid" role="group" aria-label="Select network">
+      <div class="data-label">NETWORK (AUTO-DETECT)</div>
+      <div class="network-grid" role="group" aria-label="Detected network">
         <button class="network-choice" type="button" data-network="MTN" aria-pressed="true" onclick="selectDataNetwork('MTN')"><span class="network-mark">M</span>MTN</button>
         <button class="network-choice" type="button" data-network="Glo" aria-pressed="false" onclick="selectDataNetwork('Glo')"><span class="network-mark">G</span>Glo</button>
         <button class="network-choice" type="button" data-network="Airtel" aria-pressed="false" onclick="selectDataNetwork('Airtel')"><span class="network-mark">A</span>Airtel</button>
         <button class="network-choice" type="button" data-network="T2" aria-pressed="false" onclick="selectDataNetwork('T2')"><span class="network-mark">T2</span>T2</button>
         <button class="network-choice" type="button" data-network="Vitel" aria-pressed="false" onclick="selectDataNetwork('Vitel')"><span class="network-mark">V</span>Vitel</button>
       </div>
+      <div id="networkStatus" class="network-status" aria-live="polite">Enter a phone number to detect its network automatically.</div>
       <input id="dataNetwork" type="hidden" value="MTN">
       <div class="data-plan-wrap">
-        <label class="data-label" for="dataPlan">SELECT DATA PLAN</label>
-        <select id="dataPlan">
-          <option value="">Choose a data plan</option>
-          <option>500MB</option><option>1GB</option><option>2GB</option><option>3GB</option>
-        </select>
+        <div class="data-label">SELECT DATA PLAN</div>
+        <div class="data-plan-grid" role="group" aria-label="Choose a data plan">
+          <button type="button" class="data-plan-choice" data-plan="500MB" aria-pressed="false" onclick="selectDataPlan('500MB')"><strong>500MB</strong><small>Data bundle</small></button>
+          <button type="button" class="data-plan-choice" data-plan="1GB" aria-pressed="false" onclick="selectDataPlan('1GB')"><strong>1GB</strong><small>Data bundle</small></button>
+          <button type="button" class="data-plan-choice" data-plan="2GB" aria-pressed="false" onclick="selectDataPlan('2GB')"><strong>2GB</strong><small>Data bundle</small></button>
+          <button type="button" class="data-plan-choice" data-plan="3GB" aria-pressed="false" onclick="selectDataPlan('3GB')"><strong>3GB</strong><small>Data bundle</small></button>
+        </div>
+        <input id="dataPlan" type="hidden" value="">
       </div>
       <label class="save-row"><input id="saveBeneficiary" type="checkbox" disabled><span>▣ &nbsp;Save as Beneficiary <small style="color:#999"> (coming soon)</small></span></label>
       <button class="ussd-row" onclick="requestService('USSD enquiry')"><span class="ussd-icon">⌗</span><span>USSD Enquiry<small>Check data balance and more</small></span><span style="margin-left:auto;color:#aaa">›</span></button>
@@ -305,6 +317,34 @@ window.selectDataNetwork = network => {
   document.querySelectorAll(".network-choice").forEach(button => {
     button.setAttribute("aria-pressed", String(button.dataset.network === network));
   });
+};
+window.selectDataPlan = plan => {
+  $("dataPlan").value = plan;
+  document.querySelectorAll(".data-plan-choice").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.plan === plan));
+  });
+};
+window.detectDataNetwork = () => {
+  const digits = $("dataPhone").value.replace(/\\D/g, "");
+  const local = digits.startsWith("234") ? "0" + digits.slice(3) : digits;
+  if (local.length < 4) {
+    $("networkStatus").textContent = "Keep typing; network will be detected automatically.";
+    return;
+  }
+  const prefix = local.slice(0, 4);
+  const prefixes = {
+    MTN: ["0803","0806","0703","0706","0810","0813","0814","0816","0903","0906","0913","0916"],
+    Airtel: ["0802","0808","0701","0708","0812","0902","0907","0912"],
+    Glo: ["0805","0807","0811","0815","0905","0915"],
+    T2: ["0809","0817","0818","0908","0909","0917"]
+  };
+  const found = Object.keys(prefixes).find(network => prefixes[network].includes(prefix));
+  if (found) {
+    window.selectDataNetwork(found);
+    $("networkStatus").textContent = "Detected network: " + found + ". If this number was moved to another network, detection may be incorrect.";
+  } else {
+    $("networkStatus").textContent = "This prefix is not in the local lookup list. Please confirm the network before continuing.";
+  }
 };
 window.sayDataBeneficiary = () => {
   say("Beneficiary saving is not connected yet. You can enter the recipient number manually.");
