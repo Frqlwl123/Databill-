@@ -291,6 +291,7 @@ footer{text-align:center;color:#777;font-size:12px;padding:22px}
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 import { getStorage, ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-storage.js";
+import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDBs42gAE9X9_gSbmp8_vhV-9WZgtvimq0",
@@ -305,6 +306,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const storage = getStorage(app);
+const db = getFirestore(app);
 let registering = false;
 const $ = id => document.getElementById(id);
 const say = text => { $("message").textContent = text; };
@@ -472,32 +474,39 @@ window.detectDataNetwork = () => {
     $("networkStatus").textContent = "This prefix is not in the local lookup list. Please confirm the network before continuing.";
   }
 };
-function beneficiaryStorageKey() {
-  return auth.currentUser ? "mtcdata_beneficiaries_" + auth.currentUser.uid : "";
-}
-function getBeneficiaries() {
+let beneficiariesCache = [];
+async function loadBeneficiaries() {
+  const user = auth.currentUser;
+  const host = $("beneficiaryList");
+  if (!host || !user) return;
+  host.innerHTML = '<p class="muted">Loading saved beneficiaries…</p>';
   try {
-    const key = beneficiaryStorageKey();
-    return key ? JSON.parse(localStorage.getItem(key) || "[]") : [];
-  } catch (e) { return []; }
+    const snapshot = await getDocs(collection(db, "users", user.uid, "beneficiaries"));
+    beneficiariesCache = snapshot.docs.map(item => ({id:item.id, ...item.data()}));
+    renderBeneficiaries();
+  } catch (e) {
+    host.innerHTML = '<p class="muted">Could not load saved numbers. Check your internet connection and Firebase Firestore permissions.</p>';
+    say(e.code === "permission-denied"
+      ? "Firebase rules need to allow each signed-in user to access their own beneficiaries."
+      : "Could not load beneficiaries: " + e.code);
+  }
 }
 function renderBeneficiaries() {
   const host = $("beneficiaryList");
   if (!host) return;
-  const items = getBeneficiaries();
-  if (!items.length) {
+  if (!beneficiariesCache.length) {
     host.innerHTML = '<p class="muted">No saved beneficiaries yet. Add one above.</p>';
     return;
   }
   host.replaceChildren();
-  items.forEach((item, index) => {
+  beneficiariesCache.forEach(item => {
     const row = document.createElement("div");
     row.className = "beneficiary-item";
     const info = document.createElement("div");
     const name = document.createElement("strong");
-    name.textContent = item.name;
+    name.textContent = item.name || "Beneficiary";
     const detail = document.createElement("small");
-    detail.textContent = item.phone + " · " + item.network;
+    detail.textContent = (item.phone || "") + " · " + (item.network || "");
     info.append(name, detail);
     const actions = document.createElement("div");
     actions.className = "beneficiary-actions";
@@ -505,8 +514,8 @@ function renderBeneficiaries() {
     use.type = "button";
     use.textContent = "Use";
     use.onclick = () => {
-      $("dataPhone").value = item.phone;
-      window.selectDataNetwork(item.network);
+      $("dataPhone").value = item.phone || "";
+      window.selectDataNetwork(item.network || "MTN");
       window.detectDataNetwork();
       showPage("data");
       say("Beneficiary number added. Please confirm the network before continuing.");
@@ -515,40 +524,55 @@ function renderBeneficiaries() {
     remove.type = "button";
     remove.className = "alt";
     remove.textContent = "Delete";
-    remove.onclick = () => {
-      const latest = getBeneficiaries();
-      latest.splice(index, 1);
-      localStorage.setItem(beneficiaryStorageKey(), JSON.stringify(latest));
-      renderBeneficiaries();
-      say("Beneficiary deleted from this device.");
+    remove.onclick = async () => {
+      const user = auth.currentUser;
+      if (!user) return say("Please login again.");
+      try {
+        await deleteDoc(doc(db, "users", user.uid, "beneficiaries", item.id));
+        beneficiariesCache = beneficiariesCache.filter(saved => saved.id !== item.id);
+        renderBeneficiaries();
+        say("Beneficiary deleted from your account.");
+      } catch (e) {
+        say("Could not delete beneficiary: " + e.code + ". Check Firestore rules.");
+      }
     };
     actions.append(use, remove);
     row.append(info, actions);
     host.append(row);
   });
 }
-window.saveBeneficiary = () => {
-  if (!auth.currentUser) return say("Please login before saving a beneficiary.");
+window.saveBeneficiary = async () => {
+  const user = auth.currentUser;
+  if (!user) return say("Please login before saving a beneficiary.");
   const name = $("beneficiaryName").value.trim();
   const rawPhone = $("beneficiaryPhone").value.trim();
-  const phone = rawPhone.replace(/[\s()-]/g, "");
+  const phone = rawPhone.replace(/[\\s()-]/g, "");
   const network = $("beneficiaryNetwork").value;
-  const digits = phone.replace(/\D/g, "");
+  const digits = phone.replace(/\\D/g, "");
   if (!name) return say("Enter a name for this beneficiary.");
   if (!(digits.length === 11 && digits.startsWith("0")) && !(digits.length === 13 && digits.startsWith("234"))) {
     return say("Enter a valid Nigerian phone number, such as 08012345678.");
   }
   const normalizedPhone = digits.startsWith("234") ? "0" + digits.slice(3) : digits;
-  const items = getBeneficiaries();
-  if (items.some(item => item.phone === normalizedPhone)) return say("This phone number is already saved.");
-  items.push({name, phone: normalizedPhone, network});
+  if (beneficiariesCache.some(item => item.phone === normalizedPhone)) return say("This phone number is already saved.");
+  say("Saving beneficiary to your account…");
   try {
-    localStorage.setItem(beneficiaryStorageKey(), JSON.stringify(items));
+    const created = await addDoc(collection(db, "users", user.uid, "beneficiaries"), {
+      name: name.slice(0, 40),
+      phone: normalizedPhone,
+      network,
+      createdAt: serverTimestamp()
+    });
+    beneficiariesCache.push({id:created.id, name:name.slice(0,40), phone:normalizedPhone, network});
     $("beneficiaryName").value = "";
     $("beneficiaryPhone").value = "";
     renderBeneficiaries();
-    say("Beneficiary saved on this device.");
-  } catch (e) { say("Could not save. Check available browser storage."); }
+    say("Beneficiary saved to your account. It will be available when you sign in on another device.");
+  } catch (e) {
+    say(e.code === "permission-denied"
+      ? "Firestore permission denied. Add the secure beneficiary rules before saving."
+      : "Could not save beneficiary: " + e.code);
+  }
 };
 window.openSaveCurrentNumber = () => {
   const phone = $("dataPhone").value.trim();
@@ -577,9 +601,10 @@ onAuthStateChanged(auth, user => {
     $("profileName").value = user.displayName || "";
     $("profileEmail").value = user.email || "";
     showProfilePhoto(user.photoURL || "");
-    renderBeneficiaries();
+    loadBeneficiaries();
     showPage("home");
   } else {
+    beneficiariesCache = [];
     $("app").classList.add("hidden");
     $("auth").classList.remove("hidden");
   }
