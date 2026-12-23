@@ -29,6 +29,7 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 footer{text-align:center;color:#777;font-size:12px;padding:22px}
 @media(max-width:420px){.wrap{padding:10px}.card{padding:14px}.logo{font-size:25px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .wallet-preview{background:linear-gradient(135deg,#24231e,#17171b);border:1px solid #6c5a2c;border-radius:16px;padding:18px;margin:14px 0}.wallet-value{font-size:32px;font-weight:800;color:var(--gold2);margin:9px 0}.section-title{margin:20px 0 10px}.home-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.home-heading h2{margin:5px 0 0}.home-greeting{font-size:12px;color:#aaa;letter-spacing:1px}.home-wallet-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.home-wallet-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.home-wallet-actions button{margin:0;min-height:43px}.home-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}.home-shortcut{margin:0;min-height:76px;background:#202025;color:#f7f7f7;border:1px solid #393940;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:11px}.home-shortcut span{font-size:21px;color:var(--gold2)}.home-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.home-section-head h3{margin:20px 0 10px}.home-more{margin:15px 0 0;background:#24231e;color:var(--gold2);border:1px solid #6c5a2c}.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.service-tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;min-height:100px;padding:14px;background:#202025;color:#f7f7f7;border:1px solid #393940;text-align:left}.service-tile span{font-size:23px;color:var(--gold2)}.service-tile small{font-size:11px;color:var(--muted);font-weight:400}.save-beneficiary{display:flex;align-items:center;gap:8px;color:#ddd;font-size:13px;margin:12px 0}
+.profile-photo-wrap{display:flex;align-items:center;gap:15px;margin:12px 0 18px}.profile-avatar{width:88px;height:88px;border-radius:50%;border:2px solid var(--gold);background:#24231e;object-fit:cover;display:grid;place-items:center;color:var(--gold2);font-size:30px;flex:0 0 88px}.profile-photo-actions{flex:1;min-width:0}.profile-photo-actions button{margin:4px 3px 4px 0}.profile-photo-actions .hint{margin:5px 0}
 .wallet-page-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.wallet-page-head h2{margin:5px 0}.wallet-page-balance{padding:20px;background:linear-gradient(135deg,#292619,#17171b);border:1px solid #75622e;border-radius:15px}.wallet-lock{font-size:11px;color:var(--gold2);border:1px solid #6c5a2c;border-radius:20px;padding:5px 8px}.wallet-page-value{font-size:36px;font-weight:800;color:var(--gold2);margin:14px 0 6px}.wallet-page-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}.wallet-page-actions button{margin:0;min-height:48px}.wallet-page-actions button span{font-size:17px;margin-right:5px}.wallet-notice{margin:14px 0}.wallet-activity-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:23px}.wallet-activity-head h3{margin:0}.wallet-empty{margin-top:12px;padding:24px 16px;text-align:center;background:#202025;border:1px dashed #48434a;border-radius:13px}.wallet-empty-icon{font-size:27px;color:var(--gold2);margin-bottom:8px}.wallet-empty strong{display:block;color:#eee}.wallet-empty p{margin:8px 0 0}.wallet-footnote{margin-top:16px}@media(max-width:420px){.wallet-page-value{font-size:32px}.wallet-page-balance{padding:16px}}.save-beneficiary input{width:auto;margin:0;accent-color:var(--gold)}
 /* Buy Data layout inspired by the user's reference video */
 .data-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
@@ -140,6 +141,17 @@ footer{text-align:center;color:#777;font-size:12px;padding:22px}
 
     <section id="profile" class="page card hidden">
       <h2>My Profile</h2>
+      <div class="profile-photo-wrap">
+        <img id="profilePhoto" class="profile-avatar hidden" alt="Profile photo">
+        <div id="profilePhotoFallback" class="profile-avatar" aria-label="Default profile avatar">◉</div>
+        <div class="profile-photo-actions">
+          <strong>Profile photo</strong>
+          <p class="hint">Optional. Choose a photo from your phone (JPG, PNG or WebP, up to 5 MB).</p>
+          <input id="profilePhotoFile" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Choose profile photo" onchange="uploadProfilePhoto(event)">
+          <button class="alt" id="removeProfilePhoto" type="button" onclick="removeProfilePhoto()" disabled>Remove photo</button>
+        </div>
+      </div>
+      <hr>
       <label class="muted" for="profileName">Full name</label>
       <input id="profileName" placeholder="Your full name">
       <label class="muted" for="profileEmail">Email address</label>
@@ -264,6 +276,7 @@ footer{text-align:center;color:#777;font-size:12px;padding:22px}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import { getStorage, ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-storage.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDBs42gAE9X9_gSbmp8_vhV-9WZgtvimq0",
@@ -277,6 +290,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const storage = getStorage(app);
 let registering = false;
 const $ = id => document.getElementById(id);
 const say = text => { $("message").textContent = text; };
@@ -343,6 +357,73 @@ window.saveProfile = async () => {
   } catch (e) { say("Could not update profile: " + e.code); }
 };
 
+function showProfilePhoto(url) {
+  const photo = $("profilePhoto");
+  const fallback = $("profilePhotoFallback");
+  if (url) {
+    photo.src = url;
+    photo.classList.remove("hidden");
+    fallback.classList.add("hidden");
+    $("removeProfilePhoto").disabled = false;
+  } else {
+    photo.removeAttribute("src");
+    photo.classList.add("hidden");
+    fallback.classList.remove("hidden");
+    $("removeProfilePhoto").disabled = true;
+  }
+}
+
+window.uploadProfilePhoto = async event => {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  if (!auth.currentUser) { say("Please login again before changing your photo."); return; }
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    event.target.value = "";
+    say("Choose a JPG, PNG or WebP image.");
+    return;
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    event.target.value = "";
+    say("Photo must be 5 MB or smaller.");
+    return;
+  }
+  say("Uploading profile photo…");
+  try {
+    const path = "profilePhotos/" + auth.currentUser.uid + "/avatar";
+    const photoRef = storageRef(storage, path);
+    await uploadBytes(photoRef, file, { contentType: file.type });
+    const photoURL = await getDownloadURL(photoRef);
+    await updateProfile(auth.currentUser, { photoURL });
+    showProfilePhoto(photoURL);
+    say("Profile photo saved to your account.");
+  } catch (e) {
+    const messages = {
+      "storage/unauthorized": "Photo storage permission is not enabled. Firebase Storage rules need to allow the signed-in user to upload their own photo.",
+      "storage/bucket-not-found": "Firebase Storage is not set up for this project yet.",
+      "storage/unknown": "Upload failed. Check Firebase Storage setup and try again."
+    };
+    say(messages[e.code] || "Could not upload photo: " + e.code);
+  } finally {
+    event.target.value = "";
+  }
+};
+
+window.removeProfilePhoto = async () => {
+  const user = auth.currentUser;
+  if (!user) return say("Please login again.");
+  say("Removing profile photo…");
+  try {
+    const photoRef = storageRef(storage, "profilePhotos/" + user.uid + "/avatar");
+    try { await deleteObject(photoRef); }
+    catch (e) { if (e.code !== "storage/object-not-found") throw e; }
+    await updateProfile(user, { photoURL: null });
+    showProfilePhoto("");
+    say("Profile photo removed.");
+  } catch (e) {
+    say("Could not remove photo: " + e.code + ". Check Firebase Storage rules.");
+  }
+};
+
 window.selectDataNetwork = network => {
   $("dataNetwork").value = network;
   document.querySelectorAll(".network-choice").forEach(button => {
@@ -394,6 +475,7 @@ onAuthStateChanged(auth, user => {
     $("welcomeName").textContent = user.displayName || user.email || "MTCDATA user";
     $("profileName").value = user.displayName || "";
     $("profileEmail").value = user.email || "";
+    showProfilePhoto(user.photoURL || "");
     showPage("home");
   } else {
     $("app").classList.add("hidden");
