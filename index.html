@@ -28,6 +28,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 footer{text-align:center;color:#777;font-size:12px;padding:22px}
 @media(max-width:420px){.wrap{padding:10px}.card{padding:14px}.logo{font-size:25px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wallet-preview{background:linear-gradient(135deg,#24231e,#17171b);border:1px solid #6c5a2c;border-radius:13px;padding:17px;margin:14px 0}.wallet-value{font-size:30px;font-weight:800;color:var(--gold2);margin:7px 0}.section-title{margin:20px 0 10px}.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.service-tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;min-height:100px;padding:14px;background:#202025;color:#f7f7f7;border:1px solid #393940;text-align:left}.service-tile span{font-size:23px;color:var(--gold2)}.service-tile small{font-size:11px;color:var(--muted);font-weight:400}.save-beneficiary{display:flex;align-items:center;gap:8px;color:#ddd;font-size:13px;margin:12px 0}.save-beneficiary input{width:auto;margin:0;accent-color:var(--gold)}@media(max-width:420px){.service-grid{gap:8px}.service-tile{min-height:92px;padding:12px}}
 </style>
 </head>
 <body>
@@ -57,29 +58,36 @@ footer{text-align:center;color:#777;font-size:12px;padding:22px}
     </section>
 
     <nav class="card nav" aria-label="Main navigation">
-      <button onclick="showPage('home')">Home</button>
-      <button onclick="showPage('profile')">Profile</button>
-      <button onclick="showPage('data')">Buy Data</button>
-      <button onclick="showPage('airtime')">Airtime</button>
-      <button onclick="showPage('electricity')">Electricity</button>
-      <button onclick="showPage('cable')">Cable TV</button>
-      <button onclick="showPage('wallet')">Wallet</button>
-      <button onclick="showPage('history')">History</button>
-      <button onclick="showPage('security')">Fingerprint</button>
-      <button onclick="showPage('support')">Support</button>
+      <button onclick="showPage('home')">⌂ Home</button>
+      <button onclick="showPage('wallet')">▣ Wallet</button>
+      <button onclick="showPage('favorites')">☆ Favorites</button>
+      <button onclick="showPage('profile')">◉ Profile</button>
     </nav>
 
     <section id="home" class="page card">
-      <div class="row"><h2>Dashboard</h2><span class="pill">Account active</span></div>
-      <p>Welcome to MTCDATA. Choose a service to continue.</p>
-      <div class="notice">Prototype mode: real payments and vending are not enabled. No money will be charged and no data, airtime, or bill payment will be sent from this demo.</div>
-      <hr>
-      <div class="grid">
-        <button onclick="showPage('data')">Buy Data</button>
-        <button onclick="showPage('airtime')">Buy Airtime</button>
-        <button onclick="showPage('electricity')">Electricity</button>
-        <button onclick="showPage('cable')">Cable TV</button>
+      <div class="row"><div><div class="muted">WELCOME BACK</div><h2>MTCDATA Dashboard</h2></div><span class="pill">Demo mode</span></div>
+      <div class="wallet-preview">
+        <div class="muted">WALLET BALANCE</div>
+        <div class="wallet-value">₦0.00</div>
+        <p class="hint">Wallet is not connected to a payment provider.</p>
+        <button class="alt" onclick="showPage('wallet')">Wallet details</button>
       </div>
+      <div class="notice">Prototype mode: real payments and vending are not enabled. No money will be charged and no data, airtime, or bill payment will be sent from this demo.</div>
+      <h3 class="section-title">Services</h3>
+      <div class="service-grid">
+        <button class="service-tile" onclick="showPage('data')"><span>▤</span><strong>Buy Data</strong></button>
+        <button class="service-tile" onclick="showPage('airtime')"><span>◉</span><strong>Buy Airtime</strong></button>
+        <button class="service-tile" onclick="showPage('airtime')"><span>⇄</span><strong>Airtime to Cash</strong><small>Coming soon</small></button>
+        <button class="service-tile" onclick="showPage('electricity')"><span>ϟ</span><strong>Electricity</strong></button>
+        <button class="service-tile" onclick="showPage('cable')"><span>▣</span><strong>Cable TV</strong></button>
+        <button class="service-tile" onclick="showPage('support')"><span>⌕</span><strong>USSD Enquiry</strong><small>Coming soon</small></button>
+      </div>
+      <h3 class="section-title">Recent activity</h3>
+      <p class="muted">Your verified transactions will appear here when secure payment and vending services are connected.</p>
+    </section>
+    <section id="favorites" class="page card hidden">
+      <h2>My Favorites</h2>
+      <p class="muted">Saved beneficiaries and favorite services will appear here after secure beneficiary storage is added.</p>
     </section>
 
     <section id="profile" class="page card hidden">
@@ -94,13 +102,17 @@ footer{text-align:center;color:#777;font-size:12px;padding:22px}
 
     <section id="data" class="page card hidden">
       <h2>Buy Data</h2>
-      <label class="muted" for="dataNetwork">Network</label>
-      <select id="dataNetwork"><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option></select>
-      <label class="muted" for="dataPlan">Data plan</label>
-      <select id="dataPlan"><option>Choose a plan</option><option>500MB</option><option>1GB</option><option>2GB</option><option>3GB</option></select>
-      <input id="dataPhone" inputmode="tel" placeholder="Recipient phone number">
-      <button onclick="requestService('Data purchase')">Continue to secure confirmation</button>
-      <p class="hint">The final flow is designed to require fingerprint/passkey confirmation before a real purchase. Provider connection is not installed yet.</p>
+      <p class="muted">Choose a network and enter the recipient's phone number.</p>
+      <label class="muted" for="dataPhone">Phone number</label>
+      <input id="dataPhone" inputmode="tel" autocomplete="tel" placeholder="e.g. 08012345678">
+      <label class="muted" for="dataNetwork">Network provider</label>
+      <select id="dataNetwork"><option>MTN</option><option>Glo</option><option>Airtel</option><option>T2</option><option>Vitel</option></select>
+      <label class="muted" for="dataPlan">Select data plan</label>
+      <select id="dataPlan"><option value="">Choose a data plan</option><option>500MB</option><option>1GB</option><option>2GB</option><option>3GB</option></select>
+      <label class="save-beneficiary"><input type="checkbox" disabled> Save as beneficiary <span class="hint">(coming soon)</span></label>
+      <button onclick="requestService('Data purchase')">Continue</button>
+      <button class="alt" onclick="requestService('USSD enquiry')">USSD Enquiry</button>
+      <p class="hint">Provider vending and beneficiary saving are not connected yet. This demo will not charge you or send data.</p>
     </section>
 
     <section id="airtime" class="page card hidden">
