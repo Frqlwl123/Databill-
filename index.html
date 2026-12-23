@@ -28,7 +28,35 @@ button:disabled{opacity:.45;cursor:not-allowed}
 hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 footer{text-align:center;color:#777;font-size:12px;padding:22px}
 @media(max-width:420px){.wrap{padding:10px}.card{padding:14px}.logo{font-size:25px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.wallet-preview{background:linear-gradient(135deg,#24231e,#17171b);border:1px solid #6c5a2c;border-radius:13px;padding:17px;margin:14px 0}.wallet-value{font-size:30px;font-weight:800;color:var(--gold2);margin:7px 0}.section-title{margin:20px 0 10px}.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.service-tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;min-height:100px;padding:14px;background:#202025;color:#f7f7f7;border:1px solid #393940;text-align:left}.service-tile span{font-size:23px;color:var(--gold2)}.service-tile small{font-size:11px;color:var(--muted);font-weight:400}.save-beneficiary{display:flex;align-items:center;gap:8px;color:#ddd;font-size:13px;margin:12px 0}.save-beneficiary input{width:auto;margin:0;accent-color:var(--gold)}@media(max-width:420px){.service-grid{gap:8px}.service-tile{min-height:92px;padding:12px}}
+.wallet-preview{background:linear-gradient(135deg,#24231e,#17171b);border:1px solid #6c5a2c;border-radius:13px;padding:17px;margin:14px 0}.wallet-value{font-size:30px;font-weight:800;color:var(--gold2);margin:7px 0}.section-title{margin:20px 0 10px}.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.service-tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;min-height:100px;padding:14px;background:#202025;color:#f7f7f7;border:1px solid #393940;text-align:left}.service-tile span{font-size:23px;color:var(--gold2)}.service-tile small{font-size:11px;color:var(--muted);font-weight:400}.save-beneficiary{display:flex;align-items:center;gap:8px;color:#ddd;font-size:13px;margin:12px 0}.save-beneficiary input{width:auto;margin:0;accent-color:var(--gold)}
+/* Buy Data layout inspired by the user's reference video */
+.data-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.data-topbar h2{margin:0;font-size:20px;color:#f7f7f7}
+.data-history{background:#242127;color:var(--gold2);border:1px solid #6c5a2c;border-radius:22px;padding:8px 13px;font-size:12px;margin:0}
+.data-hero{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(110deg,#211f19,#302b1d);border:1px solid #78652e;border-radius:13px;padding:13px 14px;margin:12px 0 18px}
+.data-hero strong{display:block;font-size:14px;color:#fff;margin-bottom:4px}
+.data-hero small{color:#aaa;font-size:10px;line-height:1.4}
+.data-hero-icon{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#17130a;font-size:22px;font-weight:800}
+.data-phone-head{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.data-phone-head label,.data-label{font-size:12px;color:#ddd;font-weight:700}
+.beneficiary-link{border:0;background:none;color:var(--gold2);font-size:11px;padding:4px;margin:0}
+.data-phone-wrap{position:relative}
+.data-phone-wrap input{padding-right:48px}
+.phone-contact{position:absolute;right:12px;top:17px;color:var(--gold2);font-size:17px}
+.network-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:9px 0 15px}
+.network-choice{min-width:0;min-height:60px;padding:8px 3px;margin:0;background:#202126;border:1px solid #30343a;border-radius:10px;color:#eee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:10px}
+.network-choice .network-mark{width:25px;height:25px;border-radius:8px;background:#30343b;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff}
+.network-choice[aria-pressed="true"]{border:1px solid var(--gold);box-shadow:0 0 0 1px #8d762f;background:#29271f}
+.network-choice[aria-pressed="true"] .network-mark{background:var(--gold);color:#17130a}
+.data-plan-wrap{margin:12px 0}
+.data-plan-wrap select{margin-top:7px}
+.save-row{display:flex;align-items:center;gap:9px;background:#202126;border:1px solid #30343a;border-radius:10px;padding:10px 12px;margin:13px 0}
+.save-row input{width:17px;height:17px;margin:0;accent-color:var(--gold)}
+.save-row span{font-size:12px;color:#eee}
+.ussd-row{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:#202126;border:1px solid #30343a;color:#eee;border-radius:10px;padding:12px;margin:8px 0}
+.ussd-row .ussd-icon{width:27px;height:27px;display:grid;place-items:center;border-radius:7px;background:#302c20;color:var(--gold2)}
+.ussd-row small{display:block;color:#999;font-weight:400;margin-top:3px}
+@media(max-width:420px){.service-grid{gap:8px}.service-tile{min-height:92px;padding:12px}.network-grid{gap:5px}.network-choice{min-height:57px;font-size:9px}}
 </style>
 </head>
 <body>
@@ -101,17 +129,41 @@ footer{text-align:center;color:#777;font-size:12px;padding:22px}
     </section>
 
     <section id="data" class="page card hidden">
-      <h2>Buy Data</h2>
-      <p class="muted">Choose a network and enter the recipient's phone number.</p>
-      <label class="muted" for="dataPhone">Phone number</label>
-      <input id="dataPhone" inputmode="tel" autocomplete="tel" placeholder="e.g. 08012345678">
-      <label class="muted" for="dataNetwork">Network provider</label>
-      <select id="dataNetwork"><option>MTN</option><option>Glo</option><option>Airtel</option><option>T2</option><option>Vitel</option></select>
-      <label class="muted" for="dataPlan">Select data plan</label>
-      <select id="dataPlan"><option value="">Choose a data plan</option><option>500MB</option><option>1GB</option><option>2GB</option><option>3GB</option></select>
-      <label class="save-beneficiary"><input type="checkbox" disabled> Save as beneficiary <span class="hint">(coming soon)</span></label>
-      <button onclick="requestService('Data purchase')">Continue</button>
-      <button class="alt" onclick="requestService('USSD enquiry')">USSD Enquiry</button>
+      <div class="data-topbar">
+        <h2>Buy Data</h2>
+        <button class="data-history" onclick="showPage('history')">◷ History</button>
+      </div>
+      <div class="data-hero">
+        <div><strong>Buy Data</strong><small>Top up data bundles on any Nigerian network in seconds.</small></div>
+        <div class="data-hero-icon" aria-hidden="true">⌁</div>
+      </div>
+      <div class="data-phone-head">
+        <label for="dataPhone">Phone Number</label>
+        <button class="beneficiary-link" onclick="sayDataBeneficiary()">Beneficiaries ›</button>
+      </div>
+      <div class="data-phone-wrap">
+        <input id="dataPhone" inputmode="tel" autocomplete="tel" placeholder="0801 234 5678" aria-label="Recipient phone number">
+        <span class="phone-contact" aria-hidden="true">▣</span>
+      </div>
+      <div class="data-label">SELECT NETWORK</div>
+      <div class="network-grid" role="group" aria-label="Select network">
+        <button class="network-choice" type="button" data-network="MTN" aria-pressed="true" onclick="selectDataNetwork('MTN')"><span class="network-mark">M</span>MTN</button>
+        <button class="network-choice" type="button" data-network="Glo" aria-pressed="false" onclick="selectDataNetwork('Glo')"><span class="network-mark">G</span>Glo</button>
+        <button class="network-choice" type="button" data-network="Airtel" aria-pressed="false" onclick="selectDataNetwork('Airtel')"><span class="network-mark">A</span>Airtel</button>
+        <button class="network-choice" type="button" data-network="T2" aria-pressed="false" onclick="selectDataNetwork('T2')"><span class="network-mark">T2</span>T2</button>
+        <button class="network-choice" type="button" data-network="Vitel" aria-pressed="false" onclick="selectDataNetwork('Vitel')"><span class="network-mark">V</span>Vitel</button>
+      </div>
+      <input id="dataNetwork" type="hidden" value="MTN">
+      <div class="data-plan-wrap">
+        <label class="data-label" for="dataPlan">SELECT DATA PLAN</label>
+        <select id="dataPlan">
+          <option value="">Choose a data plan</option>
+          <option>500MB</option><option>1GB</option><option>2GB</option><option>3GB</option>
+        </select>
+      </div>
+      <label class="save-row"><input id="saveBeneficiary" type="checkbox" disabled><span>▣ &nbsp;Save as Beneficiary <small style="color:#999"> (coming soon)</small></span></label>
+      <button class="ussd-row" onclick="requestService('USSD enquiry')"><span class="ussd-icon">⌗</span><span>USSD Enquiry<small>Check data balance and more</small></span><span style="margin-left:auto;color:#aaa">›</span></button>
+      <button style="width:100%;margin:8px 0" onclick="requestService('Data purchase')">Continue</button>
       <p class="hint">Provider vending and beneficiary saving are not connected yet. This demo will not charge you or send data.</p>
     </section>
 
@@ -248,6 +300,15 @@ window.saveProfile = async () => {
   } catch (e) { say("Could not update profile: " + e.code); }
 };
 
+window.selectDataNetwork = network => {
+  $("dataNetwork").value = network;
+  document.querySelectorAll(".network-choice").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.network === network));
+  });
+};
+window.sayDataBeneficiary = () => {
+  say("Beneficiary saving is not connected yet. You can enter the recipient number manually.");
+};
 window.requestService = name => {
   say(name + " is not connected yet. No payment was made and no service was delivered.");
 };
