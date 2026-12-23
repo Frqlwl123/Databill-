@@ -451,7 +451,7 @@ window.selectDataPlan = plan => {
   });
 };
 window.detectDataNetwork = () => {
-  const digits = $("dataPhone").value.replace(/\\D/g, "");
+  const digits = $("dataPhone").value.replace(/\D/g, "");
   const local = digits.startsWith("234") ? "0" + digits.slice(3) : digits;
   if (local.length < 4) {
     $("networkStatus").textContent = "Keep typing; network will be detected automatically.";
@@ -531,9 +531,9 @@ window.saveBeneficiary = () => {
   if (!auth.currentUser) return say("Please login before saving a beneficiary.");
   const name = $("beneficiaryName").value.trim();
   const rawPhone = $("beneficiaryPhone").value.trim();
-  const phone = rawPhone.replace(/[\\s()-]/g, "");
+  const phone = rawPhone.replace(/[\s()-]/g, "");
   const network = $("beneficiaryNetwork").value;
-  const digits = phone.replace(/\\D/g, "");
+  const digits = phone.replace(/\D/g, "");
   if (!name) return say("Enter a name for this beneficiary.");
   if (!(digits.length === 11 && digits.startsWith("0")) && !(digits.length === 13 && digits.startsWith("234"))) {
     return say("Enter a valid Nigerian phone number, such as 08012345678.");
