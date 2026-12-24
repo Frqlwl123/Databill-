@@ -210,6 +210,7 @@ footer{text-align:center;color:#777;font-size:12px;padding:22px}
           <button type="button" class="data-plan-choice" data-plan="3GB" aria-pressed="false" onclick="selectDataPlan('3GB')"><strong>3GB</strong><small>Data bundle</small></button>
         </div>
         <input id="dataPlan" type="hidden" value="">
+        <p class="hint" id="dataPriceNote">Choose a bundle to continue. Live prices will appear after a verified data provider is connected.</p>
       </div>
       <button type="button" class="alt" onclick="openSaveCurrentNumber()">＋ Save this number as Beneficiary</button>
       <button class="ussd-row" onclick="requestService('USSD enquiry')"><span class="ussd-icon">⌗</span><span>USSD Enquiry<small>Check data balance and more</small></span><span style="margin-left:auto;color:#aaa">›</span></button>
@@ -471,7 +472,7 @@ window.detectDataNetwork = () => {
     window.selectDataNetwork(found);
     $("networkStatus").textContent = "Detected network: " + found + ". If this number was moved to another network, detection may be incorrect.";
   } else {
-    $("networkStatus").textContent = "This prefix is not in the local lookup list. Please confirm the network before continuing.";
+    $("networkStatus").textContent = "Network could not be identified from this prefix. Please choose the correct network manually.";
   }
 };
 let beneficiariesCache = [];
@@ -587,6 +588,34 @@ window.openSaveCurrentNumber = () => {
   say("Add a name, confirm the network, then save this number.");
 };
 window.requestService = name => {
+  if (name === "Data purchase") {
+    const rawPhone = $("dataPhone").value.trim();
+    const digits = rawPhone.replace(/\\D/g, "");
+    const normalized = digits.startsWith("234") ? "0" + digits.slice(3) : digits;
+    const network = $("dataNetwork").value;
+    const plan = $("dataPlan").value;
+    if (!/^0\\d{10}$/.test(normalized)) {
+      say("Enter a valid 11-digit Nigerian phone number first.");
+      $("dataPhone").focus();
+      return;
+    }
+    if (!network) {
+      say("Please confirm the mobile network.");
+      return;
+    }
+    if (!plan) {
+      say("Please select a data bundle.");
+      return;
+    }
+    say("Demo preview: " + plan + " for " + normalized + " on " + network + ". No payment was made and no data was sent.");
+    return;
+  }
+  if (name === "Airtime purchase") {
+    const digits = $("airPhone").value.replace(/\\D/g, "");
+    const amount = Number($("airAmount").value);
+    if (!/^0\\d{10}$/.test(digits)) return say("Enter a valid 11-digit Nigerian phone number.");
+    if (!Number.isFinite(amount) || amount < 1) return say("Enter a valid airtime amount.");
+  }
   say(name + " is not connected yet. No payment was made and no service was delivered.");
 };
 window.walletUnavailable = action => {
