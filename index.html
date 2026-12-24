@@ -66,10 +66,6 @@ footer{text-align:center;color:#777;font-size:12px;padding:22px}
 .save-row{display:flex;align-items:center;gap:9px;background:#202126;border:1px solid #30343a;border-radius:10px;padding:10px 12px;margin:13px 0}
 .save-row input{width:17px;height:17px;margin:0;accent-color:var(--gold)}
 .save-row span{font-size:12px;color:#eee}
-.ussd-row{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:#202126;border:1px solid #30343a;color:#eee;border-radius:10px;padding:12px;margin:8px 0}
-.ussd-row .ussd-icon{width:27px;height:27px;display:grid;place-items:center;border-radius:7px;background:#302c20;color:var(--gold2)}
-.ussd-panel{background:#202126;border:1px solid #6c5a2c;border-radius:12px;padding:13px;margin:12px 0}.ussd-panel h3{margin:0 0 7px;font-size:14px}.ussd-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.ussd-actions button{margin:0;min-height:43px}.ussd-code{font-family:monospace;color:var(--gold2);font-weight:700}.ussd-note{font-size:11px;color:#aaa;line-height:1.5;margin:8px 0 0}
-.ussd-row small{display:block;color:#999;font-weight:400;margin-top:3px}
 @media(max-width:420px){.service-grid{gap:8px}.service-tile{min-height:92px;padding:12px}.network-grid{gap:5px}.network-choice{min-height:57px;font-size:9px}}
 </style>
 </head>
@@ -133,7 +129,6 @@ footer{text-align:center;color:#777;font-size:12px;padding:22px}
         <button class="service-tile" onclick="showPage('airtime')"><span>⇄</span><strong>Airtime to Cash</strong><small>Coming soon</small></button>
         <button class="service-tile" onclick="showPage('electricity')"><span>ϟ</span><strong>Electricity</strong></button>
         <button class="service-tile" onclick="showPage('cable')"><span>▣</span><strong>Cable TV</strong></button>
-        <button class="service-tile" onclick="showPage('support')"><span>⌕</span><strong>USSD Enquiry</strong><small>Coming soon</small></button>
       </div>
       <h3 class="section-title">Recent Activity</h3>
       <p class="muted">Verified transactions will appear here after secure payment and vending services are connected.</p>
@@ -214,17 +209,8 @@ footer{text-align:center;color:#777;font-size:12px;padding:22px}
         <p class="hint" id="dataPriceNote">Choose a bundle to continue. Live prices will appear after a verified data provider is connected.</p>
       </div>
       <button type="button" class="alt" onclick="openSaveCurrentNumber()">＋ Save this number as Beneficiary</button>
-      <div class="ussd-panel">
-        <h3>Buy with USSD</h3>
-        <p class="ussd-note">Open your phone dialer to access your network's data menu. Choose the bundle and, if available, select “Buy for others” and enter the recipient number.</p>
-        <div class="ussd-actions">
-          <button type="button" onclick="openUSSD('*312#')">Buy with USSD · <span class="ussd-code">*312#</span></button>
-          <button type="button" class="alt" onclick="openUSSD('*321#')">Share Data · <span class="ussd-code">*321#</span></button>
-        </div>
-        <p class="ussd-note">Without opening MTCDATA, dial <span class="ussd-code">*312#</span> to open the data menu, or <span class="ussd-code">*321#</span> for share services. Availability and menu options depend on your network and SIM.</p>
-      </div>
       <button style="width:100%;margin:8px 0" onclick="requestService('Data purchase')">Continue</button>
-      <p class="hint">Website-based provider vending is not connected yet, so Continue is a demo only. USSD opens your network menu separately; the network may charge your airtime after you confirm a purchase. Saved beneficiaries stay in your account.</p>
+      <p class="hint">Website-based provider vending is not connected yet, so Continue is a demo only. Saved beneficiaries stay in your account.</p>
     </section>
 
     <section id="airtime" class="page card hidden">
@@ -448,13 +434,6 @@ window.removeProfilePhoto = async () => {
   } catch (e) {
     say("Could not remove photo: " + e.code + ". Check Firebase Storage rules.");
   }
-};
-
-window.openUSSD = code => {
-  const allowedCodes = {"*312#": true, "*321#": true, "*323#": true};
-  if (!allowedCodes[code]) return say("This USSD code is not available in MTCDATA.");
-  say("Opening your phone dialer. Check the code and press Call using the correct SIM.");
-  window.location.href = "tel:" + code.replace("#", "%23");
 };
 
 window.selectDataNetwork = network => {
