@@ -590,11 +590,11 @@ window.openSaveCurrentNumber = () => {
 window.requestService = name => {
   if (name === "Data purchase") {
     const rawPhone = $("dataPhone").value.trim();
-    const digits = rawPhone.replace(/\\D/g, "");
+    const digits = rawPhone.replace(/\D/g, "");
     const normalized = digits.startsWith("234") ? "0" + digits.slice(3) : digits;
     const network = $("dataNetwork").value;
     const plan = $("dataPlan").value;
-    if (!/^0\\d{10}$/.test(normalized)) {
+    if (!/^0\d{10}$/.test(normalized)) {
       say("Enter a valid 11-digit Nigerian phone number first.");
       $("dataPhone").focus();
       return;
@@ -611,9 +611,9 @@ window.requestService = name => {
     return;
   }
   if (name === "Airtime purchase") {
-    const digits = $("airPhone").value.replace(/\\D/g, "");
+    const digits = $("airPhone").value.replace(/\D/g, "");
     const amount = Number($("airAmount").value);
-    if (!/^0\\d{10}$/.test(digits)) return say("Enter a valid 11-digit Nigerian phone number.");
+    if (!/^0\d{10}$/.test(digits)) return say("Enter a valid 11-digit Nigerian phone number.");
     if (!Number.isFinite(amount) || amount < 1) return say("Enter a valid airtime amount.");
   }
   say(name + " is not connected yet. No payment was made and no service was delivered.");
